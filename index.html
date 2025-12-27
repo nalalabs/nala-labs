@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nalabs — Where AI Meet Business</title>
+    <meta name="description" content="Nalabs - AI Solutions & Software Development di Makassar">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #E07B53;
+            --primary-light: #F09E7D;
+            --primary-dark: #C45D3A;
+            --primary-glow: rgba(224, 123, 83, 0.5);
+            --accent-gold: #E0B853;
+            --accent-cyan: #22D3EE;
+            --accent-purple: #A855F7;
+            --accent-green: #10B981;
+            --bg-primary: #080604;
+            --bg-secondary: #0F0C0A;
+            --bg-tertiary: #1A1614;
+            --bg-card: rgba(26, 22, 20, 0.9);
+            --text-primary: #FEFCFB;
+            --text-secondary: #C8BAB0;
+            --text-muted: #8A7C72;
+            --border: rgba(224, 123, 83, 0.12);
+            --border-hover: rgba(224, 123, 83, 0.35);
+            --gradient-primary: linear-gradient(135deg, #E07B53 0%, #C45D3A 100%);
+            --gradient-warm: linear-gradient(135deg, #E07B53 0%, #E0B853 100%);
+            --gradient-cyan: linear-gradient(135deg, #0F172A 0%, #0E4D5C 50%, #134E4A 100%);
+            --shadow-glow: 0 0 80px var(--primary-glow);
+            --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        a, button, input, textarea, select { cursor: none; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+        a { color: inherit; text-decoration: none; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--gradient-primary); border-radius: 10px; }
+        ::selection { background: var(--primary); color: var(--bg-primary); }
+
+        /* ========== CUSTOM CURSOR ========== */
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s;
+        }
+        .cursor-dot.active { width: 12px; height: 12px; background: var(--accent-gold); }
+        .cursor-ring {
+            position: fixed;
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s, border-color 0.4s, background 0.4s;
+        }
+        .cursor-ring.active { width: 70px; height: 70px; background: rgba(224, 123, 83, 0.1); border-color: var(--accent-gold); }
+        .cursor-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+            filter: blur(60px);
+        }
+
+        /* ========== LOADER ========== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-content { text-align: center; }
+        .loader-logo { width: 140px; height: 140px; margin: 0 auto 35px; }
+        .loader-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: spin 2.5s linear infinite, glow-pulse 2s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 25px var(--primary-glow)); }
+            50% { filter: drop-shadow(0 0 60px var(--primary-glow)); }
+        }
+        .loader-text {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+        .loader-bar { width: 280px; height: 5px; background: var(--bg-tertiary); border-radius: 5px; overflow: hidden; margin: 0 auto; }
+        .loader-progress { height: 100%; background: var(--gradient-warm); animation: load 2.5s ease-out forwards; box-shadow: 0 0 25px var(--primary-glow); }
+        @keyframes load { from { width: 0; } to { width: 100%; } }
+
+        /* ========== SCROLL PROGRESS ========== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gradient-warm);
+            z-index: 10001;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* ========== PARTICLES ========== */
+        .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: particle-float linear infinite;
+        }
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 0.25; }
+            90% { opacity: 0.25; }
+            100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 28px 0;
+            transition: var(--transition);
+        }
+        .navbar.scrolled {
+            background: rgba(8, 6, 4, 0.92);
+            backdrop-filter: blur(25px);
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 80px; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 16px; }
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            transition: var(--transition);
+            filter: drop-shadow(0 0 15px var(--primary-glow));
+        }
+        .logo:hover .logo-icon { transform: rotate(360deg) scale(1.1); }
+        .logo-text {
+            font-size: 30px;
+            font-weight: 800;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; align-items: center; gap: 55px; }
+        .nav-link {
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--text-secondary);
+            padding: 12px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+        .nav-link:hover { color: var(--text-primary); }
+        .nav-link:hover::after { width: 100%; }
+        .nav-cta {
+            padding: 16px 36px;
+            background: var(--gradient-primary);
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--bg-primary);
+            box-shadow: 0 8px 35px var(--primary-glow);
+            transition: var(--transition);
+        }
+        .nav-cta:hover { transform: translateY(-4px) scale(1.03); box-shadow: var(--shadow-glow); }
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            padding: 12px;
+            background: none;
+            border: none;
+        }
+        .mobile-menu-btn span { width: 30px; height: 3px; background: var(--text-primary); border-radius: 3px; transition: var(--transition); }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 160px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            animation: orb-float 20s ease-in-out infinite;
+        }
+        .hero-orb-1 { width: 800px; height: 800px; background: var(--primary-glow); top: -350px; right: -250px; }
+        .hero-orb-2 { width: 600px; height: 600px; background: rgba(224, 184, 83, 0.25); bottom: -250px; left: -250px; animation-delay: -10s; }
+        .hero-orb-3 { width: 350px; height: 350px; background: rgba(196, 93, 58, 0.35); top: 35%; left: 25%; animation-delay: -5s; }
+        @keyframes orb-float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-40px, 40px) scale(0.95); }
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(224, 123, 83, 0.035) 1.5px, transparent 1.5px),
+                linear-gradient(90deg, rgba(224, 123, 83, 0.035) 1.5px, transparent 1.5px);
+            background-size: 90px 90px;
+            mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 70%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 120px;
+            align-items: center;
+        }
+        .hero-text { animation: fadeUp 1.2s ease-out; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(70px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 26px;
+            background: rgba(224, 123, 83, 0.08);
+            border: 1px solid rgba(224, 123, 83, 0.25);
+            border-radius: 100px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--primary);
+            margin-bottom: 36px;
+            backdrop-filter: blur(15px);
+        }
+        .hero-badge .dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.6); opacity: 0.4; }
+        }
+        .hero-title {
+            font-size: clamp(52px, 6vw, 82px);
+            font-weight: 900;
+            line-height: 1.08;
+            margin-bottom: 32px;
+            letter-spacing: -3px;
+        }
+        .text-gradient {
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-description {
+            font-size: 21px;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            max-width: 560px;
+            line-height: 1.85;
+        }
+        .hero-buttons { display: flex; gap: 22px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 62px;
+            padding: 18px 42px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 100px;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.6s;
+        }
+        .btn:hover::before { left: 100%; }
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            box-shadow: 0 12px 40px var(--primary-glow);
+        }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.03); box-shadow: var(--shadow-glow); }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+            border: 1.5px solid var(--border);
+            backdrop-filter: blur(15px);
+        }
+        .btn-secondary:hover {
+            background: rgba(224, 123, 83, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 70px;
+            margin-top: 80px;
+            padding-top: 50px;
+            border-top: 1px solid var(--border);
+        }
+        .stat-number {
+            font-size: 58px;
+            font-weight: 900;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1;
+        }
+        .stat-label { font-size: 16px; color: var(--text-muted); margin-top: 10px; }
+
+        /* Hero Visual */
+        .hero-visual { position: relative; animation: fadeRight 1.2s ease-out 0.4s both; }
+        @keyframes fadeRight {
+            from { opacity: 0; transform: translateX(80px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .hero-logo-wrapper {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .hero-logo-img {
+            width: 320px;
+            height: 320px;
+            object-fit: contain;
+            animation: logo-float 7s ease-in-out infinite;
+            filter: drop-shadow(0 0 70px var(--primary-glow));
+            position: relative;
+            z-index: 3;
+        }
+        @keyframes logo-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(6deg); }
+        }
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1.5px dashed rgba(224, 123, 83, 0.25);
+            border-radius: 50%;
+            animation: orbit linear infinite;
+        }
+        .orbit-ring-1 { width: 420px; height: 420px; animation-duration: 28s; }
+        .orbit-ring-2 { width: 560px; height: 560px; animation-duration: 40s; animation-direction: reverse; }
+        @keyframes orbit {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .orbit-dot {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 35px var(--primary-glow);
+            top: -8px;
+            left: 50%;
+        }
+        .float-card {
+            position: absolute;
+            background: rgba(26, 22, 20, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+            animation: float-card 6s ease-in-out infinite;
+            z-index: 4;
+        }
+        .float-card-1 { top: 35px; right: -35px; }
+        .float-card-2 { bottom: 110px; left: -55px; animation-delay: -2s; }
+        .float-card-3 { bottom: 35px; right: 40px; animation-delay: -4s; }
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-22px); }
+        }
+        .float-icon {
+            width: 54px;
+            height: 54px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+        .float-title { font-size: 16px; font-weight: 700; }
+        .float-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
+
+        /* ========== SECTIONS ========== */
+        .section { padding: 160px 0; position: relative; }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 90px; }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(224, 123, 83, 0.08);
+            border: 1px solid rgba(224, 123, 83, 0.18);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1.5px;
+        }
+        .section-title { font-size: clamp(40px, 4.5vw, 58px); font-weight: 800; margin-bottom: 24px; letter-spacing: -2px; }
+        .section-description { font-size: 20px; color: var(--text-secondary); line-height: 1.85; }
+
+        /* ========== SERVICES ========== */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 50px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-warm);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+        .service-card:hover { transform: translateY(-16px); border-color: var(--primary); box-shadow: 0 35px 90px rgba(224, 123, 83, 0.18); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(224, 123, 83, 0.1);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin-bottom: 32px;
+            transition: var(--transition);
+        }
+        .service-card:hover .service-icon { transform: scale(1.12) rotate(8deg); background: var(--gradient-primary); box-shadow: 0 15px 40px var(--primary-glow); }
+        .service-card h3 { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+        .service-card p { color: var(--text-secondary); font-size: 17px; line-height: 1.75; margin-bottom: 32px; }
+        .card-cta {
+            display: block;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+        .service-card:hover .card-cta {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 16px;
+            color: var(--text-secondary);
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+        .service-card:hover .service-features li { color: var(--text-primary); }
+        .service-features li:hover { transform: translateX(10px); }
+        .service-features li::before { content: '→'; color: var(--primary); font-weight: 700; font-size: 20px; }
+
+        /* ========== SERVICE MODAL ========== */
+        .service-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .service-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .service-modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9) translateY(30px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-modal-overlay.active .service-modal {
+            transform: scale(1) translateY(0);
+        }
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .modal-close:hover {
+            background: var(--primary);
+            color: var(--bg-primary);
+            transform: rotate(90deg);
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 40px 40px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 10px 30px var(--primary-glow);
+            flex-shrink: 0;
+        }
+        .modal-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .modal-header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        .modal-body {
+            padding: 30px 40px;
+        }
+        .modal-section {
+            margin-bottom: 32px;
+        }
+        .modal-section:last-child {
+            margin-bottom: 0;
+        }
+        .modal-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+        .modal-section > p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .modal-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .modal-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: var(--text-secondary);
+            padding: 10px 14px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        .modal-features li:hover {
+            background: rgba(224, 123, 83, 0.1);
+            color: var(--text-primary);
+        }
+        .modal-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: var(--transition);
+        }
+        .requirement-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .requirement-item.required {
+            border-left: 3px solid var(--primary);
+        }
+        .requirement-item.optional {
+            border-left: 3px solid var(--text-muted);
+        }
+        .req-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .req-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .req-content p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .req-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-top: 6px;
+        }
+        .req-badge.wajib {
+            background: rgba(224, 123, 83, 0.15);
+            color: var(--primary);
+        }
+        .req-badge.opsional {
+            background: rgba(138, 124, 114, 0.15);
+            color: var(--text-muted);
+        }
+        .price-range {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+        .price-from {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .price-value {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .modal-footer {
+            display: flex;
+            gap: 16px;
+            padding: 30px 40px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-tertiary);
+            border-radius: 0 0 28px 28px;
+        }
+        .modal-footer .btn {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .service-modal {
+                margin: 10px;
+                border-radius: 20px;
+            }
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 24px 24px;
+            }
+            .modal-body {
+                padding: 24px;
+            }
+            .modal-features,
+            .requirements-grid {
+                grid-template-columns: 1fr;
+            }
+            .modal-footer {
+                flex-direction: column;
+                padding: 24px;
+            }
+        }
+
+        /* ========== INTERACTIVE CODE SECTION ========== */
+        .code-section {
+            background: var(--gradient-cyan);
+            position: relative;
+            overflow: hidden;
+            padding: 180px 0;
+        }
+        .code-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(34, 211, 238, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+        }
+        .code-section .section-header { position: relative; z-index: 2; }
+        .code-interactive-wrapper {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        /* Code Window */
+        .code-window-interactive {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5);
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+        .code-header-interactive {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 28px;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .code-dot { width: 14px; height: 14px; border-radius: 50%; }
+        .code-dot.red { background: #FF5F57; }
+        .code-dot.yellow { background: #FEBC2E; }
+        .code-dot.green { background: #28C840; }
+        .code-filename {
+            margin-left: 16px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .code-body-interactive {
+            padding: 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            line-height: 2.2;
+            min-height: 380px;
+        }
+        .code-line-interactive {
+            display: flex;
+            gap: 30px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: typeIn 0.5s ease forwards;
+        }
+        .code-line-interactive:nth-child(1) { animation-delay: 0.3s; }
+        .code-line-interactive:nth-child(2) { animation-delay: 0.6s; }
+        .code-line-interactive:nth-child(3) { animation-delay: 0.9s; }
+        .code-line-interactive:nth-child(4) { animation-delay: 1.2s; }
+        .code-line-interactive:nth-child(5) { animation-delay: 1.5s; }
+        .code-line-interactive:nth-child(6) { animation-delay: 1.8s; }
+        .code-line-interactive:nth-child(7) { animation-delay: 2.1s; }
+        .code-line-interactive:nth-child(8) { animation-delay: 2.4s; }
+        .code-line-interactive:nth-child(9) { animation-delay: 2.7s; }
+        @keyframes typeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .line-num {
+            color: rgba(255, 255, 255, 0.3);
+            min-width: 30px;
+            text-align: right;
+            user-select: none;
+        }
+        .line-content { flex: 1; }
+
+        /* Syntax Colors */
+        .syn-keyword { color: #C084FC; }
+        .syn-variable { color: #F472B6; }
+        .syn-function { color: #22D3EE; }
+        .syn-string { color: #4ADE80; }
+        .syn-property { color: #FB923C; }
+        .syn-comment { color: #64748B; font-style: italic; }
+        .syn-bracket { color: #FDE047; }
+
+        /* Typing Cursor */
+        .typing-cursor-animated {
+            display: inline-block;
+            width: 10px;
+            height: 22px;
+            background: #22D3EE;
+            animation: cursor-blink 1s step-end infinite;
+            vertical-align: middle;
+            margin-left: 4px;
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+        }
+        @keyframes cursor-blink { 50% { opacity: 0; } }
+
+        /* Floating Cards for Code Section */
+        .code-float-card {
+            position: absolute;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            cursor: pointer;
+            user-select: none;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .code-float-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .code-float-card:hover::before {
+            opacity: 1;
+        }
+        .code-float-card-1 {
+            top: -30px;
+            right: -80px;
+            animation: float-bounce 5s ease-in-out infinite, float-entry 0.8s ease-out;
+        }
+        .code-float-card-2 {
+            bottom: 80px;
+            left: -100px;
+            animation: float-bounce 5s ease-in-out infinite, float-entry 0.8s ease-out 0.2s both;
+            animation-delay: -1.5s, 0.2s;
+        }
+        .code-float-card-3 {
+            bottom: -20px;
+            right: 60px;
+            animation: float-bounce 5s ease-in-out infinite, float-entry 0.8s ease-out 0.4s both;
+            animation-delay: -3s, 0.4s;
+        }
+        @keyframes float-bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(2deg); }
+            75% { transform: translateY(10px) rotate(-2deg); }
+        }
+        @keyframes float-entry {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .code-float-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        .code-float-icon.purple { background: linear-gradient(135deg, #A855F7 0%, #7C3AED 100%); }
+        .code-float-icon.cyan { background: linear-gradient(135deg, #22D3EE 0%, #0891B2 100%); }
+        .code-float-icon.green { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+        .code-float-title { font-size: 17px; font-weight: 700; color: #fff; }
+        .code-float-subtitle { font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-top: 4px; }
+
+        /* Code Features Grid */
+        .code-features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 80px;
+            position: relative;
+            z-index: 2;
+        }
+        .code-feature-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .code-feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 50px rgba(34, 211, 238, 0.15);
+        }
+        .code-feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: rgba(34, 211, 238, 0.1);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            transition: var(--transition);
+        }
+        .code-feature-card:hover .code-feature-icon {
+            background: linear-gradient(135deg, #22D3EE 0%, #0891B2 100%);
+            transform: rotate(10deg) scale(1.1);
+        }
+        .code-feature-card h4 { font-size: 18px; margin-bottom: 10px; color: #fff; }
+        .code-feature-card p { font-size: 14px; color: rgba(255, 255, 255, 0.6); line-height: 1.6; }
+
+        .api-cta-center {
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        .api-cta-center .btn { margin: 0 12px; }
+
+        /* ========== PORTFOLIO ========== */
+        .portfolio-section { background: var(--bg-secondary); }
+        .portfolio-filter { display: flex; justify-content: center; gap: 14px; margin-bottom: 70px; flex-wrap: wrap; }
+        .filter-btn {
+            min-height: 54px;
+            padding: 14px 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 16px;
+            cursor: none;
+            transition: var(--transition);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gradient-primary);
+            border-color: var(--primary);
+            color: var(--bg-primary);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px var(--primary-glow);
+        }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; }
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .portfolio-card:hover { transform: translateY(-16px) scale(1.02); border-color: var(--primary); box-shadow: 0 40px 100px rgba(0,0,0,0.45); }
+        .portfolio-image {
+            height: 240px;
+            background: linear-gradient(135deg, rgba(224, 123, 83, 0.12), rgba(224, 184, 83, 0.12));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            position: relative;
+            overflow: hidden;
+        }
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(224, 123, 83, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .portfolio-card:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-overlay span { color: var(--bg-primary); font-weight: 700; font-size: 20px; }
+        .portfolio-content { padding: 32px; }
+        .portfolio-tags { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+        .portfolio-tag {
+            padding: 8px 16px;
+            background: rgba(224, 123, 83, 0.1);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .portfolio-card h3 { font-size: 22px; margin-bottom: 12px; }
+        .portfolio-card p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* ========== PRICING ========== */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; max-width: 1300px; margin: 0 auto; }
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 55px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+        .pricing-card.popular { border-color: var(--primary); transform: scale(1.06); box-shadow: var(--shadow-glow); }
+        .pricing-card.popular::before {
+            content: 'POPULER';
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 28px;
+            background: var(--gradient-primary);
+            color: var(--bg-primary);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 100px;
+            letter-spacing: 1.5px;
+        }
+        .pricing-card:hover { transform: translateY(-16px); border-color: var(--border-hover); }
+        .pricing-card.popular:hover { transform: scale(1.06) translateY(-16px); }
+        .pricing-name { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .pricing-desc { font-size: 16px; color: var(--text-muted); margin-bottom: 32px; }
+        .pricing-price {
+            font-size: 62px;
+            font-weight: 900;
+            background: var(--gradient-warm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 38px;
+            line-height: 1;
+        }
+        .pricing-price .currency { font-size: 24px; -webkit-text-fill-color: var(--text-muted); }
+        .pricing-price .period { font-size: 20px; font-weight: 400; -webkit-text-fill-color: var(--text-muted); }
+        .pricing-features { text-align: left; margin-bottom: 42px; }
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features li::before {
+            content: '✓';
+            width: 28px;
+            height: 28px;
+            background: rgba(224, 123, 83, 0.12);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .pricing-btn { width: 100%; min-height: 62px; border-radius: 18px; font-weight: 600; font-size: 17px; }
+
+        /* ========== FAQ ========== */
+        .faq-container { max-width: 900px; margin: 0 auto; }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover { border-color: var(--border-hover); }
+        .faq-item.active { border-color: var(--primary); box-shadow: 0 15px 50px rgba(224, 123, 83, 0.1); }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 32px;
+            cursor: none;
+            transition: background 0.3s;
+        }
+        .faq-question:hover { background: rgba(224, 123, 83, 0.04); }
+        .faq-question h4 { font-size: 18px; font-weight: 600; }
+        .faq-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 26px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); background: var(--gradient-primary); color: var(--bg-primary); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.5s; }
+        .faq-item.active .faq-answer { max-height: 280px; }
+        .faq-answer p { padding: 0 32px 32px; color: var(--text-secondary); line-height: 1.85; font-size: 17px; }
+
+        /* ========== CTA ========== */
+        .cta-section { text-align: center; position: relative; overflow: hidden; }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 30% 50%, var(--primary-glow) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(224, 184, 83, 0.2) 0%, transparent 50%);
+        }
+        .cta-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .cta-content h2 { font-size: clamp(40px, 4.5vw, 58px); margin-bottom: 24px; }
+        .cta-content p { font-size: 21px; color: var(--text-secondary); margin-bottom: 50px; }
+        .cta-buttons { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+
+        /* ========== CONTACT ========== */
+        .contact-section { background: var(--bg-secondary); }
+        .contact-container { display: grid; grid-template-columns: 1fr 1.4fr; gap: 90px; }
+        .contact-info h3 { font-size: 40px; margin-bottom: 22px; }
+        .contact-info > p { font-size: 19px; color: var(--text-secondary); margin-bottom: 45px; line-height: 1.85; }
+        .contact-methods { display: flex; flex-direction: column; gap: 18px; }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+        .contact-method:hover { border-color: var(--primary); transform: translateX(14px); }
+        .contact-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(224, 123, 83, 0.1);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .contact-method:hover .contact-icon { background: var(--gradient-primary); }
+        .contact-method h4 { font-size: 16px; margin-bottom: 5px; }
+        .contact-method span, .contact-method a { font-size: 16px; color: var(--text-secondary); }
+        .contact-method:hover a { color: var(--primary); }
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 55px;
+            position: relative;
+        }
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-warm);
+            border-radius: 28px 28px 0 0;
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .form-group { margin-bottom: 28px; }
+        .form-label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+        .form-input {
+            width: 100%;
+            min-height: 60px;
+            padding: 18px 24px;
+            background: var(--bg-secondary);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 17px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .form-input::placeholder { color: var(--text-muted); }
+        .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 5px var(--primary-glow); }
+        textarea.form-input { min-height: 160px; resize: vertical; }
+        select.form-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23C8BAB0' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            background-size: 22px;
+        }
+        .submit-btn {
+            width: 100%;
+            min-height: 68px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 18px;
+            color: var(--bg-primary);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: none;
+            transition: var(--transition);
+            box-shadow: 0 12px 40px var(--primary-glow);
+        }
+        .submit-btn:hover { transform: translateY(-5px); box-shadow: var(--shadow-glow); }
+
+        /* ========== FOOTER ========== */
+        .footer { padding: 120px 0 50px; border-top: 1px solid var(--border); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 70px; margin-bottom: 90px; }
+        .footer-brand p { color: var(--text-secondary); margin-top: 24px; font-size: 16px; line-height: 1.85; max-width: 340px; }
+        .footer-social { display: flex; gap: 14px; margin-top: 32px; }
+        .social-link {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 20px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .social-link:hover { background: var(--gradient-primary); border-color: var(--primary); color: var(--bg-primary); transform: translateY(-8px) rotate(8deg); }
+        .footer-column h4 { font-size: 18px; margin-bottom: 32px; }
+        .footer-links li { margin-bottom: 16px; }
+        .footer-links a { font-size: 16px; color: var(--text-secondary); transition: var(--transition); display: inline-block; }
+        .footer-links a:hover { color: var(--primary); transform: translateX(8px); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 45px; border-top: 1px solid var(--border); }
+        .footer-bottom p { font-size: 15px; color: var(--text-muted); }
+        .footer-bottom a { color: var(--primary); }
+
+        /* ========== BACK TO TOP & CHAT ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 38px;
+            right: 38px;
+            width: 62px;
+            height: 62px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: var(--bg-primary);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: var(--shadow-glow);
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-8px) scale(1.1); }
+        .chat-widget { position: fixed; bottom: 120px; right: 38px; z-index: 998; }
+        .chat-btn {
+            width: 78px;
+            height: 78px;
+            background: var(--gradient-warm);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            box-shadow: var(--shadow-glow);
+            transition: var(--transition);
+            animation: chat-glow 2.5s ease-in-out infinite;
+        }
+        @keyframes chat-glow {
+            0%, 100% { box-shadow: 0 0 25px var(--primary-glow); }
+            50% { box-shadow: 0 0 60px var(--primary-glow); }
+        }
+        .chat-btn:hover { transform: scale(1.18) rotate(12deg); }
+        .chat-popup {
+            position: absolute;
+            bottom: 95px;
+            right: 0;
+            width: 400px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(25px) scale(0.95);
+            transition: var(--transition);
+            box-shadow: 0 35px 80px rgba(0,0,0,0.45);
+        }
+        .chat-widget.active .chat-popup { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .chat-header { padding: 28px; background: var(--gradient-primary); color: var(--bg-primary); }
+        .chat-header h4 { font-size: 20px; margin-bottom: 8px; }
+        .chat-header p { font-size: 15px; opacity: 0.8; }
+        .chat-body { padding: 28px; min-height: 180px; }
+        .chat-message { background: var(--bg-secondary); padding: 20px 24px; border-radius: 18px; font-size: 16px; line-height: 1.7; }
+        .chat-input-wrapper { display: flex; gap: 14px; padding: 24px; border-top: 1px solid var(--border); }
+        .chat-input-wrapper input { flex: 1; padding: 16px 22px; background: var(--bg-secondary); border: 1.5px solid var(--border); border-radius: 100px; color: var(--text-primary); font-size: 16px; }
+        .chat-input-wrapper input:focus { outline: none; border-color: var(--primary); }
+        .chat-input-wrapper button { width: 56px; height: 56px; background: var(--gradient-primary); border: none; border-radius: 50%; color: var(--bg-primary); font-size: 22px; transition: var(--transition); }
+        .chat-input-wrapper button:hover { transform: scale(1.12); }
+
+        /* ========== REVEAL ========== */
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .stagger-children > * { opacity: 0; transform: translateY(50px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .stagger-children.active > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1400px) { .container { padding: 0 50px; } }
+        @media (max-width: 1200px) {
+            .container { padding: 0 40px; }
+            .hero-content, .contact-container { grid-template-columns: 1fr; gap: 70px; }
+            .hero-visual { display: none; }
+            .services-grid, .portfolio-grid, .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .code-float-card { display: none; }
+            .code-features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            html, body, a, button, input, textarea, select { cursor: auto; }
+            .cursor-dot, .cursor-ring, .cursor-glow { display: none !important; }
+            .container { padding: 0 28px; }
+            .section { padding: 100px 0; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(8, 6, 4, 0.98);
+                backdrop-filter: blur(25px);
+                flex-direction: column;
+                padding: 28px;
+                gap: 18px;
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: flex; }
+            .hero { padding: 120px 0 80px; }
+            .hero-buttons { flex-direction: column; }
+            .hero-stats { flex-direction: column; gap: 28px; }
+            .services-grid, .portfolio-grid, .pricing-grid, .code-features-grid { grid-template-columns: 1fr; }
+            .pricing-card.popular { transform: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 45px; }
+            .footer-bottom { flex-direction: column; gap: 18px; text-align: center; }
+            .chat-popup { width: calc(100vw - 56px); right: -20px; }
+            .float-card, .code-float-card { display: none; }
+            .code-section { padding: 100px 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Loader - TANPA NALA KARYA -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo"><img src="images/logo.png" alt="Nalabs"></div>
+            <div class="loader-text">NALABS</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <img src="images/logo.png" alt="Nalabs" class="logo-icon">
+                    <span class="logo-text">Nalabs</span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#services" class="nav-link">Layanan</a></li>
+                    <li><a href="#api" class="nav-link">API</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="#pricing" class="nav-link">Harga</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="pages/login.html" class="nav-link">Login</a></li>
+                    <li><a href="#contact" class="nav-cta">Hubungi Kami</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge"><span class="dot"></span> Where AI Meet Business</div>
+                    <h1 class="hero-title">Solusi <span class="text-gradient">AI & Digital</span><br>untuk Bisnis Modern</h1>
+                    <p class="hero-description">Kami membantu UMKM, Koperasi, dan Enterprise bertransformasi digital dengan AI agents, aplikasi custom, dan website berkualitas tinggi.</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary"><span>Mulai Project</span> <span>→</span></a>
+                        <a href="#api" class="btn btn-secondary"><span>▶</span> <span>Lihat API Demo</span></a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat"><div class="stat-number"><span class="count" data-target="50">0</span>+</div><div class="stat-label">Project Selesai</div></div>
+                        <div class="stat"><div class="stat-number"><span class="count" data-target="30">0</span>+</div><div class="stat-label">Klien Puas</div></div>
+                        <div class="stat"><div class="stat-number"><span class="count" data-target="99">0</span>%</div><div class="stat-label">Kepuasan</div></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-logo-wrapper">
+                        <div class="orbit-ring orbit-ring-1"><div class="orbit-dot"></div></div>
+                        <div class="orbit-ring orbit-ring-2"><div class="orbit-dot"></div></div>
+                        <img src="images/logo.png" alt="Nalabs" class="hero-logo-img">
+                        <div class="float-card float-card-1"><div class="float-icon">🤖</div><div><div class="float-title">AI Agent Active</div><div class="float-subtitle">24/7 Support</div></div></div>
+                        <div class="float-card float-card-2"><div class="float-icon">⚡</div><div><div class="float-title">99.9% Uptime</div><div class="float-subtitle">Cloud Ready</div></div></div>
+                        <div class="float-card float-card-3"><div class="float-icon">✓</div><div><div class="float-title">Delivered</div><div class="float-subtitle">On Time</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">// LAYANAN KAMI</span>
+                <h2 class="section-title">Solusi Digital yang Kami Tawarkan</h2>
+                <p class="section-description">Dari AI agents hingga aplikasi custom, kami menyediakan layanan lengkap untuk transformasi digital bisnis Anda.</p>
+            </div>
+            <div class="services-grid stagger-children">
+                <div class="service-card" onclick="openServiceModal('ai-chatbot')">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI Chatbot & Agent</h3>
+                    <p>Chatbot dan asisten AI yang cerdas untuk otomasi customer service dan operasional bisnis.</p>
+                    <ul class="service-features">
+                        <li>Chatbot WhatsApp & Website</li>
+                        <li>Customer Service 24/7</li>
+                        <li>AI Sales Assistant</li>
+                    </ul>
+                    <span class="card-cta">Klik untuk detail →</span>
+                </div>
+                <div class="service-card" onclick="openServiceModal('web-dev')">
+                    <div class="service-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>Website modern dan responsif dengan performa tinggi untuk berbagai kebutuhan bisnis.</p>
+                    <ul class="service-features">
+                        <li>Company Profile & Landing Page</li>
+                        <li>E-commerce & Marketplace</li>
+                        <li>Web Application Custom</li>
+                    </ul>
+                    <span class="card-cta">Klik untuk detail →</span>
+                </div>
+                <div class="service-card" onclick="openServiceModal('business-app')">
+                    <div class="service-icon">📱</div>
+                    <h3>Aplikasi Bisnis</h3>
+                    <p>Aplikasi custom untuk kebutuhan spesifik: inventory, POS, HRM, dan sistem manajemen.</p>
+                    <ul class="service-features">
+                        <li>Sistem Manajemen Koperasi</li>
+                        <li>POS & Inventory System</li>
+                        <li>Dashboard Analytics</li>
+                    </ul>
+                    <span class="card-cta">Klik untuk detail →</span>
+                </div>
+                <div class="service-card" onclick="openServiceModal('api-integration')">
+                    <div class="service-icon">🔗</div>
+                    <h3>API & Integration</h3>
+                    <p>Integrasi API untuk menghubungkan berbagai sistem dan layanan pihak ketiga.</p>
+                    <ul class="service-features">
+                        <li>Payment Gateway Integration</li>
+                        <li>WhatsApp Business API</li>
+                        <li>Custom API Development</li>
+                    </ul>
+                    <span class="card-cta">Klik untuk detail →</span>
+                </div>
+                <div class="service-card" onclick="openServiceModal('data-analytics')">
+                    <div class="service-icon">📊</div>
+                    <h3>Data & Analytics</h3>
+                    <p>Dashboard dan Business Intelligence untuk monitoring dan pengambilan keputusan.</p>
+                    <ul class="service-features">
+                        <li>Dashboard Real-time</li>
+                        <li>KPI Monitoring</li>
+                        <li>Report Automation</li>
+                    </ul>
+                    <span class="card-cta">Klik untuk detail →</span>
+                </div>
+                <div class="service-card" onclick="openServiceModal('maintenance')">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Maintenance & Support</h3>
+                    <p>Layanan pemeliharaan dan dukungan teknis untuk menjaga sistem tetap optimal.</p>
+                    <ul class="service-features">
+                        <li>24/7 Technical Support</li>
+                        <li>Performance Monitoring</li>
+                        <li>Security Updates</li>
+                    </ul>
+                    <span class="card-cta">Klik untuk detail →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Detail Modal -->
+    <div class="service-modal-overlay" id="serviceModal">
+        <div class="service-modal">
+            <button class="modal-close" onclick="closeServiceModal()">×</button>
+            
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon">🤖</div>
+                <div>
+                    <h2 id="modalTitle">AI Chatbot Development</h2>
+                    <p id="modalSubtitle">Otomasi customer service 24/7</p>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>📋 Deskripsi Layanan</h3>
+                    <p id="modalDescription">Deskripsi layanan akan muncul di sini.</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>✨ Fitur yang Didapat</h3>
+                    <ul class="modal-features" id="modalFeatures">
+                    </ul>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>📦 Yang Perlu Anda Siapkan</h3>
+                    <div class="requirements-grid" id="modalRequirements">
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>💰 Estimasi Harga</h3>
+                    <div class="price-range" id="modalPrice">
+                        <span class="price-from">Mulai dari</span>
+                        <span class="price-value">Rp 5.000.000</span>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h3>⏱️ Estimasi Waktu</h3>
+                    <p id="modalTimeline">1-2 minggu</p>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <a href="#contact" class="btn btn-primary" onclick="closeServiceModal()">
+                    <span>Konsultasi Gratis</span>
+                    <span>→</span>
+                </a>
+                <a href="https://wa.me/6281234567890" class="btn btn-secondary" target="_blank">
+                    <span>💬</span>
+                    <span>Chat WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE API SECTION -->
+    <section class="code-section" id="api">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">// NALABS API</span>
+                <h2 class="section-title">Powerful API untuk Bisnis Anda</h2>
+                <p class="section-description">Integrasikan layanan AI kami dengan mudah menggunakan RESTful API yang well-documented.</p>
+            </div>
+            
+            <div class="code-interactive-wrapper reveal">
+                <!-- Code Window -->
+                <div class="code-window-interactive">
+                    <div class="code-header-interactive">
+                        <div class="code-dot red"></div>
+                        <div class="code-dot yellow"></div>
+                        <div class="code-dot green"></div>
+                        <span class="code-filename">ai-agent.ts</span>
+                    </div>
+                    <div class="code-body-interactive" id="codeBody">
+                        <div class="code-line-interactive">
+                            <span class="line-num">1</span>
+                            <span class="line-content"><span class="syn-keyword">import</span> <span class="syn-bracket">{</span> <span class="syn-variable">AI</span> <span class="syn-bracket">}</span> <span class="syn-keyword">from</span> <span class="syn-string">'@nalalabs/core'</span></span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">2</span>
+                            <span class="line-content"></span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">3</span>
+                            <span class="line-content"><span class="syn-keyword">const</span> <span class="syn-variable">agent</span> = <span class="syn-keyword">new</span> <span class="syn-function">AI.Agent</span><span class="syn-bracket">(</span><span class="syn-bracket">{</span></span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">4</span>
+                            <span class="line-content">  <span class="syn-property">name</span>: <span class="syn-string">'CustomerService'</span>,</span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">5</span>
+                            <span class="line-content">  <span class="syn-property">model</span>: <span class="syn-string">'claude-3'</span>,</span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">6</span>
+                            <span class="line-content">  <span class="syn-property">tools</span>: <span class="syn-bracket">[</span><span class="syn-string">'search'</span>, <span class="syn-string">'email'</span><span class="syn-bracket">]</span></span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">7</span>
+                            <span class="line-content"><span class="syn-bracket">}</span><span class="syn-bracket">)</span></span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">8</span>
+                            <span class="line-content"></span>
+                        </div>
+                        <div class="code-line-interactive">
+                            <span class="line-num">9</span>
+                            <span class="line-content"><span class="syn-keyword">await</span> <span class="syn-variable">agent</span>.<span class="syn-function">deploy</span><span class="syn-bracket">()</span><span class="typing-cursor-animated"></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Cards -->
+                <div class="code-float-card code-float-card-1">
+                    <div class="code-float-icon purple">🤖</div>
+                    <div>
+                        <div class="code-float-title">AI Agent Active</div>
+                        <div class="code-float-subtitle">24/7 Customer Support</div>
+                    </div>
+                </div>
+                
+                <div class="code-float-card code-float-card-2">
+                    <div class="code-float-icon cyan">⚡</div>
+                    <div>
+                        <div class="code-float-title">99.9% Uptime</div>
+                        <div class="code-float-subtitle">Cloud Infrastructure</div>
+                    </div>
+                </div>
+                
+                <div class="code-float-card code-float-card-3">
+                    <div class="code-float-icon green">✓</div>
+                    <div>
+                        <div class="code-float-title">Project Delivered</div>
+                        <div class="code-float-subtitle">On Time & Budget</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="code-features-grid stagger-children">
+                <div class="code-feature-card">
+                    <div class="code-feature-icon">🚀</div>
+                    <h4>Fast Response</h4>
+                    <p>Response time &lt;200ms untuk pengalaman realtime</p>
+                </div>
+                <div class="code-feature-card">
+                    <div class="code-feature-icon">🔒</div>
+                    <h4>Secure API</h4>
+                    <p>Enkripsi end-to-end dan autentikasi token</p>
+                </div>
+                <div class="code-feature-card">
+                    <div class="code-feature-icon">📚</div>
+                    <h4>Well Documented</h4>
+                    <p>Dokumentasi lengkap dengan contoh kode</p>
+                </div>
+                <div class="code-feature-card">
+                    <div class="code-feature-icon">🔄</div>
+                    <h4>Webhook Support</h4>
+                    <p>Notifikasi realtime via webhook</p>
+                </div>
+            </div>
+
+            <div class="api-cta-center">
+                <a href="pages/login.html" class="btn btn-primary">Dapatkan API Key →</a>
+                <a href="#" class="btn btn-secondary">Dokumentasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">// PORTFOLIO</span>
+                <h2 class="section-title">Project yang Telah Kami Kerjakan</h2>
+                <p class="section-description">Beberapa contoh project untuk klien dari berbagai industri.</p>
+            </div>
+            <div class="portfolio-filter reveal">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="ai">AI Agent</button>
+                <button class="filter-btn" data-filter="web">Web App</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+            </div>
+            <div class="portfolio-grid stagger-children">
+                <div class="portfolio-card" data-category="web"><div class="portfolio-image">🏪<div class="portfolio-overlay"><span>Lihat Detail →</span></div></div><div class="portfolio-content"><div class="portfolio-tags"><span class="portfolio-tag">Web App</span><span class="portfolio-tag">Koperasi</span></div><h3>Sistem Manajemen Koperasi</h3><p>Platform digital lengkap untuk manajemen simpan pinjam.</p></div></div>
+                <div class="portfolio-card" data-category="ai"><div class="portfolio-image">🤖<div class="portfolio-overlay"><span>Lihat Detail →</span></div></div><div class="portfolio-content"><div class="portfolio-tags"><span class="portfolio-tag">AI Agent</span><span class="portfolio-tag">WhatsApp</span></div><h3>AI Customer Service Bot</h3><p>Chatbot AI untuk WhatsApp dengan response instan 24/7.</p></div></div>
+                <div class="portfolio-card" data-category="web"><div class="portfolio-image">📊<div class="portfolio-overlay"><span>Lihat Detail →</span></div></div><div class="portfolio-content"><div class="portfolio-tags"><span class="portfolio-tag">Dashboard</span><span class="portfolio-tag">Analytics</span></div><h3>Business Intelligence Dashboard</h3><p>Dashboard analytics real-time untuk monitoring KPI.</p></div></div>
+                <div class="portfolio-card" data-category="web"><div class="portfolio-image">🛒<div class="portfolio-overlay"><span>Lihat Detail →</span></div></div><div class="portfolio-content"><div class="portfolio-tags"><span class="portfolio-tag">E-commerce</span><span class="portfolio-tag">UMKM</span></div><h3>Platform E-commerce UMKM</h3><p>Toko online dengan payment gateway terintegrasi.</p></div></div>
+                <div class="portfolio-card" data-category="ai"><div class="portfolio-image">🎯<div class="portfolio-overlay"><span>Lihat Detail →</span></div></div><div class="portfolio-content"><div class="portfolio-tags"><span class="portfolio-tag">AI</span><span class="portfolio-tag">Sales</span></div><h3>AI Sales Assistant</h3><p>Asisten AI untuk lead qualification dan automation.</p></div></div>
+                <div class="portfolio-card" data-category="mobile"><div class="portfolio-image">📱<div class="portfolio-overlay"><span>Lihat Detail →</span></div></div><div class="portfolio-content"><div class="portfolio-tags"><span class="portfolio-tag">Mobile</span><span class="portfolio-tag">POS</span></div><h3>Mobile POS System</h3><p>Aplikasi kasir dengan inventory management.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">// PAKET HARGA</span>
+                <h2 class="section-title">Pilih Paket Sesuai Kebutuhan</h2>
+                <p class="section-description">Harga transparan tanpa biaya tersembunyi. Konsultasi gratis!</p>
+            </div>
+            <div class="pricing-grid stagger-children">
+                <div class="pricing-card"><div class="pricing-name">Starter</div><div class="pricing-desc">Cocok untuk UMKM & startup</div><div class="pricing-price"><span class="currency">Rp</span>5<span class="period">jt</span></div><ul class="pricing-features"><li>Landing Page / Company Profile</li><li>Responsive Design</li><li>Basic SEO Optimization</li><li>1 Bulan Support</li><li>Hosting 1 Tahun</li></ul><button class="btn btn-secondary pricing-btn">Pilih Paket</button></div>
+                <div class="pricing-card popular"><div class="pricing-name">Professional</div><div class="pricing-desc">Untuk bisnis yang berkembang</div><div class="pricing-price"><span class="currency">Rp</span>15<span class="period">jt</span></div><ul class="pricing-features"><li>Web Application Custom</li><li>Admin Dashboard</li><li>Database Integration</li><li>3 Bulan Support</li><li>AI Chatbot Basic</li></ul><button class="btn btn-primary pricing-btn">Pilih Paket</button></div>
+                <div class="pricing-card"><div class="pricing-name">Enterprise</div><div class="pricing-desc">Solusi lengkap untuk korporat</div><div class="pricing-price"><span class="currency">Rp</span>50<span class="period">jt+</span></div><ul class="pricing-features"><li>Full Custom Development</li><li>AI Agent Advanced</li><li>Multiple Integrations</li><li>12 Bulan Support</li><li>Dedicated Team</li></ul><button class="btn btn-secondary pricing-btn">Hubungi Kami</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">// FAQ</span>
+                <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item active reveal"><div class="faq-question"><h4>Berapa lama waktu pengerjaan project?</h4><div class="faq-icon">+</div></div><div class="faq-answer"><p>Waktu pengerjaan bervariasi: Landing page 1-2 minggu, web application 4-8 minggu, sistem enterprise 2-4 bulan.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><h4>Apakah ada biaya konsultasi awal?</h4><div class="faq-icon">+</div></div><div class="faq-answer"><p>Tidak, konsultasi awal gratis! Kami akan mendiskusikan kebutuhan bisnis Anda dan memberikan proposal tanpa biaya.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><h4>Bagaimana sistem pembayaran?</h4><div class="faq-icon">+</div></div><div class="faq-answer"><p>Sistem milestone: 30% di awal, 40% setelah development selesai, dan 30% setelah launch.</p></div></div>
+                <div class="faq-item reveal"><div class="faq-question"><h4>Apakah ada garansi setelah project selesai?</h4><div class="faq-icon">+</div></div><div class="faq-answer"><p>Ya! Setiap project mendapat garansi maintenance dan bug fixing sesuai paket (1-12 bulan).</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Siap Memulai Transformasi Digital?</h2>
+                <p>Konsultasi gratis untuk mendiskusikan kebutuhan bisnis Anda.</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/6281234567890" class="btn btn-primary" target="_blank">💬 Chat WhatsApp</a>
+                    <a href="#contact" class="btn btn-secondary">Isi Form Kontak</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info reveal">
+                    <h3>Mari Ngobrol</h3>
+                    <p>Punya project atau ide? Kami siap membantu mewujudkan visi digital Anda.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method"><div class="contact-icon">📍</div><div><h4>Lokasi</h4><span>Makassar, Sulawesi Selatan</span></div></div>
+                        <div class="contact-method"><div class="contact-icon">📧</div><div><h4>Email</h4><a href="mailto:hello@nalabs.id">hello@nalabs.id</a></div></div>
+                        <div class="contact-method"><div class="contact-icon">💬</div><div><h4>WhatsApp</h4><a href="https://wa.me/6281234567890">+62 812-3456-7890</a></div></div>
+                    </div>
+                </div>
+                <form class="contact-form reveal" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" name="name" class="form-input" placeholder="John Doe" required></div>
+                        <div class="form-group"><label class="form-label">Email</label><input type="email" name="email" class="form-input" placeholder="john@company.com" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label class="form-label">No. WhatsApp</label><input type="tel" name="phone" class="form-input" placeholder="081234567890"></div>
+                        <div class="form-group"><label class="form-label">Layanan</label><select name="service" class="form-input"><option value="">Pilih layanan...</option><option value="ai-agent">AI Agent</option><option value="web-dev">Web Development</option><option value="app-dev">Aplikasi Bisnis</option><option value="api">API Integration</option></select></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Detail Project</label><textarea name="message" class="form-input" placeholder="Ceritakan tentang project Anda..." required></textarea></div>
+                    <button type="submit" class="submit-btn">Kirim Pesan →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand"><a href="#" class="logo"><img src="images/logo.png" alt="Nalabs" class="logo-icon" style="width:44px;height:44px;"><span class="logo-text" style="font-size:24px;">Nalabs</span></a><p>Where AI Meet Business. Membantu bisnis Indonesia bertransformasi digital dengan solusi AI.</p><div class="footer-social"><a href="#" class="social-link">in</a><a href="#" class="social-link">ig</a><a href="#" class="social-link">gh</a></div></div>
+                <div class="footer-column"><h4>Layanan</h4><ul class="footer-links"><li><a href="#services">AI Agent</a></li><li><a href="#services">Web Development</a></li><li><a href="#services">Aplikasi Bisnis</a></li><li><a href="#api">API Integration</a></li></ul></div>
+                <div class="footer-column"><h4>Perusahaan</h4><ul class="footer-links"><li><a href="#">Tentang Kami</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#">Karir</a></li><li><a href="#contact">Kontak</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul class="footer-links"><li><a href="#">Blog</a></li><li><a href="#">API Docs</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Privacy</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>© 2025 <a href="#">Nalabs</a>. All rights reserved.</p><p>Made with 🧡 in Makassar</p></div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-popup">
+            <div class="chat-header"><h4>💬 Chat dengan Kami</h4><p>Biasanya membalas dalam 5 menit</p></div>
+            <div class="chat-body"><div class="chat-message">Halo! 👋 Selamat datang di Nalabs. Ada yang bisa kami bantu?</div></div>
+            <div class="chat-input-wrapper"><input type="text" placeholder="Ketik pesan..." id="chatInput"><button onclick="sendToWhatsApp()">→</button></div>
+        </div>
+        <div class="chat-btn" onclick="toggleChat()">💬</div>
+    </div>
+
+    <script>
+        // Custom Cursor
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        const glow = document.getElementById('cursorGlow');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+            glow.style.left = mx + 'px'; glow.style.top = my + 'px';
+        });
+        (function animate() {
+            rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+            requestAnimationFrame(animate);
+        })();
+        document.querySelectorAll('a,button,.service-card,.portfolio-card,.code-feature-card,.faq-question,.contact-method,input,textarea,select,.code-float-card').forEach(el => {
+            el.addEventListener('mouseenter', () => { dot.classList.add('active'); ring.classList.add('active'); });
+            el.addEventListener('mouseleave', () => { dot.classList.remove('active'); ring.classList.remove('active'); });
+        });
+
+        // Loader
+        window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('hidden'), 2800));
+
+        // Particles
+        const particles = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 25 + 's';
+            p.style.animationDuration = (Math.random() * 18 + 18) + 's';
+            particles.appendChild(p);
+        }
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const s = window.scrollY, h = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('scrollProgress').style.width = (s / h) * 100 + '%';
+        });
+
+        // Navbar
+        window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60));
+
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('active'));
+        document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => document.getElementById('navLinks').classList.remove('active')));
+
+        // Counter
+        const counts = document.querySelectorAll('.count');
+        let done = false;
+        const anim = () => {
+            if (done) return;
+            counts.forEach(c => {
+                const t = +c.dataset.target, i = t / 120;
+                let v = 0;
+                (function u() { v += i; c.textContent = v < t ? Math.ceil(v) : t; if (v < t) requestAnimationFrame(u); })();
+            });
+            done = true;
+        };
+        const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { anim(); obs.unobserve(x.target); } }), { threshold: 0.5 });
+        document.querySelector('.hero-stats') && obs.observe(document.querySelector('.hero-stats'));
+
+        // Reveal
+        const reveals = document.querySelectorAll('.reveal,.stagger-children');
+        const reveal = () => reveals.forEach(r => { if (r.getBoundingClientRect().top < window.innerHeight - 120) r.classList.add('active'); });
+        window.addEventListener('scroll', reveal); reveal();
+
+        // Portfolio Filter
+        document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            const f = b.dataset.filter;
+            document.querySelectorAll('.portfolio-card').forEach(c => c.style.display = (f === 'all' || c.dataset.category === f) ? 'block' : 'none');
+        }));
+
+        // FAQ
+        document.querySelectorAll('.faq-item').forEach(i => i.querySelector('.faq-question').addEventListener('click', () => {
+            const a = i.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('active'));
+            if (!a) i.classList.add('active');
+        }));
+
+        // Back to Top
+        const btt = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 600));
+        btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Chat
+        function toggleChat() { document.getElementById('chatWidget').classList.toggle('active'); }
+        function sendToWhatsApp() {
+            const m = document.getElementById('chatInput').value.trim();
+            if (m) window.open('https://wa.me/6281234567890?text=' + encodeURIComponent(m), '_blank');
+        }
+        document.getElementById('chatInput').addEventListener('keypress', e => { if (e.key === 'Enter') sendToWhatsApp(); });
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const m = `Halo Nalabs!%0A%0ANama: ${f.get('name')}%0AEmail: ${f.get('email')}%0AWA: ${f.get('phone')}%0ALayanan: ${f.get('service')}%0A%0ADetail:%0A${f.get('message')}`;
+            window.open('https://wa.me/6281234567890?text=' + m, '_blank');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) {
+            const h = this.getAttribute('href');
+            if (h !== '#') { e.preventDefault(); document.querySelector(h)?.scrollIntoView({ behavior: 'smooth' }); }
+        }));
+
+        // ========== SERVICE MODAL ==========
+        const serviceData = {
+            'ai-chatbot': {
+                icon: '🤖',
+                title: 'AI Chatbot & Agent',
+                subtitle: 'Otomasi customer service dan sales 24/7',
+                description: 'Tingkatkan efisiensi bisnis dengan chatbot AI yang cerdas. Bot kami bisa menjawab pertanyaan pelanggan, memproses pesanan, memberikan rekomendasi produk, dan melakukan follow-up secara otomatis - bekerja 24 jam tanpa lelah.',
+                features: [
+                    'Chatbot WhatsApp Business',
+                    'Website Live Chat Widget',
+                    'AI Customer Service 24/7',
+                    'Natural Language Processing (NLP)',
+                    'Multi-bahasa (Indonesia & Inggris)',
+                    'FAQ Automation',
+                    'Lead Qualification Bot',
+                    'Order & Booking Bot'
+                ],
+                requirements: [
+                    { icon: '📋', title: 'FAQ & Knowledge Base', desc: 'Daftar pertanyaan & jawaban yang sering ditanyakan', required: true },
+                    { icon: '📱', title: 'Akses WhatsApp Business', desc: 'Nomor WA yang akan digunakan untuk bot', required: true },
+                    { icon: '🎯', title: 'Tujuan Bot', desc: 'CS, Sales, FAQ, Booking, atau kombinasi', required: true },
+                    { icon: '📦', title: 'Katalog Produk/Jasa', desc: 'List produk dengan harga dan deskripsi', required: false },
+                    { icon: '💬', title: 'Contoh Percakapan', desc: 'Screenshot chat CS yang sudah ada', required: false },
+                    { icon: '🎨', title: 'Tone of Voice', desc: 'Formal, santai, atau friendly', required: false }
+                ],
+                price: 'Rp 5.000.000',
+                timeline: '2-4 minggu'
+            },
+            'web-dev': {
+                icon: '🌐',
+                title: 'Web Development',
+                subtitle: 'Website modern, cepat, dan responsif',
+                description: 'Kami membuat website yang tidak hanya cantik, tapi juga cepat, SEO-friendly, dan mudah dikelola. Dari landing page sederhana hingga web application kompleks, semua dibuat dengan teknologi terkini.',
+                features: [
+                    'Company Profile Website',
+                    'Landing Page & Sales Page',
+                    'E-commerce & Toko Online',
+                    'Web Application Custom',
+                    'Responsive Design (Mobile-first)',
+                    'SEO Optimization',
+                    'CMS (Content Management)',
+                    'Analytics Integration'
+                ],
+                requirements: [
+                    { icon: '🎨', title: 'Logo', desc: 'Format PNG/SVG resolusi tinggi', required: true },
+                    { icon: '📝', title: 'Deskripsi Bisnis', desc: 'Tentang perusahaan, visi misi, sejarah', required: true },
+                    { icon: '📦', title: 'Produk/Jasa', desc: 'List layanan dengan deskripsi lengkap', required: true },
+                    { icon: '📸', title: 'Foto Produk/Tim', desc: 'Foto berkualitas minimal 5-10 gambar', required: true },
+                    { icon: '🌐', title: 'Nama Domain', desc: 'Domain yang diinginkan (cth: bisnisku.com)', required: true },
+                    { icon: '📞', title: 'Kontak Lengkap', desc: 'Alamat, telepon, email, WhatsApp, social media', required: true },
+                    { icon: '🎯', title: 'Referensi Desain', desc: 'Contoh website yang disukai', required: false },
+                    { icon: '📄', title: 'Konten Teks', desc: 'Teks untuk setiap halaman (atau kami buatkan)', required: false }
+                ],
+                price: 'Rp 5.000.000',
+                timeline: '1-4 minggu'
+            },
+            'business-app': {
+                icon: '📱',
+                title: 'Aplikasi Bisnis Custom',
+                subtitle: 'Sistem yang dibuat khusus untuk bisnis Anda',
+                description: 'Setiap bisnis itu unik. Kami membuat aplikasi yang benar-benar sesuai dengan alur kerja dan kebutuhan spesifik bisnis Anda - bukan solusi template yang dipaksakan.',
+                features: [
+                    'Sistem Manajemen Koperasi',
+                    'POS & Kasir Digital',
+                    'Inventory Management',
+                    'HRM & Payroll System',
+                    'Booking & Reservation',
+                    'CRM (Customer Relationship)',
+                    'Fleet Management',
+                    'Custom Business Logic'
+                ],
+                requirements: [
+                    { icon: '📋', title: 'Brief Kebutuhan', desc: 'Masalah apa yang ingin diselesaikan', required: true },
+                    { icon: '🔄', title: 'Alur Proses Bisnis', desc: 'SOP atau workflow yang sedang berjalan', required: true },
+                    { icon: '✨', title: 'Fitur yang Diinginkan', desc: 'List fitur prioritas tinggi ke rendah', required: true },
+                    { icon: '👥', title: 'User Roles', desc: 'Siapa saja yang akan pakai sistem (admin, staff, dll)', required: true },
+                    { icon: '📊', title: 'Data Existing', desc: 'Excel atau dokumen yang sudah ada', required: false },
+                    { icon: '🔗', title: 'Integrasi', desc: 'Sistem lain yang perlu dihubungkan', required: false },
+                    { icon: '📱', title: 'Referensi Aplikasi', desc: 'Contoh aplikasi serupa yang disukai', required: false },
+                    { icon: '📅', title: 'Timeline', desc: 'Kapan sistem harus sudah bisa digunakan', required: true }
+                ],
+                price: 'Rp 15.000.000',
+                timeline: '4-12 minggu'
+            },
+            'api-integration': {
+                icon: '🔗',
+                title: 'API & Integration',
+                subtitle: 'Hubungkan semua sistem Anda',
+                description: 'Sistem yang terisolasi itu tidak efisien. Kami membantu menghubungkan berbagai sistem, aplikasi, dan layanan pihak ketiga agar data mengalir otomatis dan bisnis berjalan lebih lancar.',
+                features: [
+                    'Payment Gateway (Midtrans, Xendit)',
+                    'WhatsApp Business API',
+                    'Shipping API (JNE, J&T, dll)',
+                    'Google Services Integration',
+                    'Social Media API',
+                    'Custom REST API Development',
+                    'Webhook & Real-time Sync',
+                    'Legacy System Integration'
+                ],
+                requirements: [
+                    { icon: '🎯', title: 'Tujuan Integrasi', desc: 'Sistem apa yang ingin dihubungkan', required: true },
+                    { icon: '📋', title: 'Dokumentasi Sistem', desc: 'API docs atau akses ke sistem existing', required: true },
+                    { icon: '🔑', title: 'Kredensial/API Key', desc: 'Akses ke layanan pihak ketiga', required: true },
+                    { icon: '🔄', title: 'Data Flow', desc: 'Data apa yang perlu disinkronkan', required: true },
+                    { icon: '⚡', title: 'Frekuensi Sync', desc: 'Real-time, per jam, atau harian', required: false },
+                    { icon: '🛡️', title: 'Security Requirements', desc: 'Standar keamanan yang harus dipenuhi', required: false }
+                ],
+                price: 'Rp 10.000.000',
+                timeline: '2-6 minggu'
+            },
+            'data-analytics': {
+                icon: '📊',
+                title: 'Data & Analytics',
+                subtitle: 'Dashboard untuk keputusan lebih baik',
+                description: 'Data adalah aset berharga. Kami membantu memvisualisasikan data bisnis Anda menjadi dashboard interaktif yang mudah dipahami, sehingga Anda bisa mengambil keputusan berbasis data.',
+                features: [
+                    'Dashboard Real-time',
+                    'KPI & Metrics Monitoring',
+                    'Sales & Revenue Analytics',
+                    'Customer Behavior Analysis',
+                    'Automated Reports (PDF/Excel)',
+                    'Data Visualization',
+                    'Predictive Analytics',
+                    'Multi-source Data Integration'
+                ],
+                requirements: [
+                    { icon: '📊', title: 'Sumber Data', desc: 'Dari mana data berasal (Excel, database, API)', required: true },
+                    { icon: '📋', title: 'Data Sample', desc: 'Contoh data yang akan divisualisasi', required: true },
+                    { icon: '🎯', title: 'KPI/Metrik', desc: 'Angka apa yang ingin dimonitor', required: true },
+                    { icon: '👥', title: 'User Access', desc: 'Siapa saja yang boleh lihat dashboard', required: true },
+                    { icon: '⏱️', title: 'Frekuensi Update', desc: 'Real-time, harian, atau mingguan', required: false },
+                    { icon: '📄', title: 'Format Report', desc: 'Jenis chart dan export yang diinginkan', required: false }
+                ],
+                price: 'Rp 10.000.000',
+                timeline: '2-4 minggu'
+            },
+            'maintenance': {
+                icon: '🛡️',
+                title: 'Maintenance & Support',
+                subtitle: 'Jaga sistem tetap optimal',
+                description: 'Sistem yang sudah jadi perlu dirawat. Kami menyediakan layanan maintenance dan support berkelanjutan untuk memastikan website dan aplikasi Anda selalu berjalan optimal dan aman.',
+                features: [
+                    '24/7 Technical Support',
+                    'Bug Fixing & Troubleshooting',
+                    'Performance Monitoring',
+                    'Security Updates & Patches',
+                    'Backup & Recovery',
+                    'Server Management',
+                    'Content Update',
+                    'Feature Enhancement'
+                ],
+                requirements: [
+                    { icon: '🌐', title: 'Akses Website/Server', desc: 'Login ke hosting, database, dan admin panel', required: true },
+                    { icon: '📋', title: 'Dokumentasi Sistem', desc: 'Info tentang teknologi yang digunakan', required: true },
+                    { icon: '📞', title: 'Contact Person', desc: 'PIC yang bisa dihubungi untuk koordinasi', required: true },
+                    { icon: '📝', title: 'SLA Requirements', desc: 'Response time dan uptime yang diharapkan', required: false },
+                    { icon: '🔔', title: 'Monitoring Alerts', desc: 'Kemana notifikasi error dikirim', required: false }
+                ],
+                price: 'Rp 500.000/bulan',
+                timeline: 'Ongoing'
+            }
+        };
+
+        function openServiceModal(serviceId) {
+            const data = serviceData[serviceId];
+            if (!data) return;
+
+            document.getElementById('modalIcon').textContent = data.icon;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalSubtitle').textContent = data.subtitle;
+            document.getElementById('modalDescription').textContent = data.description;
+            document.getElementById('modalTimeline').textContent = data.timeline;
+            document.getElementById('modalPrice').innerHTML = `
+                <span class="price-from">Mulai dari</span>
+                <span class="price-value">${data.price}</span>
+            `;
+
+            // Features
+            const featuresHtml = data.features.map(f => `<li>${f}</li>`).join('');
+            document.getElementById('modalFeatures').innerHTML = featuresHtml;
+
+            // Requirements
+            const reqHtml = data.requirements.map(r => `
+                <div class="requirement-item ${r.required ? 'required' : 'optional'}">
+                    <span class="req-icon">${r.icon}</span>
+                    <div class="req-content">
+                        <h4>${r.title}</h4>
+                        <p>${r.desc}</p>
+                        <span class="req-badge ${r.required ? 'wajib' : 'opsional'}">${r.required ? 'WAJIB' : 'OPSIONAL'}</span>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('modalRequirements').innerHTML = reqHtml;
+
+            // Show modal
+            document.getElementById('serviceModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeServiceModal() {
+            document.getElementById('serviceModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('serviceModal').addEventListener('click', (e) => {
+            if (e.target.id === 'serviceModal') closeServiceModal();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeServiceModal();
+        });
+
+        // Re-trigger typing animation on scroll into view
+        const codeSection = document.getElementById('api');
+        let codeAnimated = false;
+        const codeObs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !codeAnimated) {
+                    document.querySelectorAll('.code-line-interactive').forEach((line, i) => {
+                        line.style.animation = 'none';
+                        line.offsetHeight;
+                        line.style.animation = `typeIn 0.5s ease forwards ${0.3 + i * 0.3}s`;
+                    });
+                    codeAnimated = true;
+                }
+            });
+        }, { threshold: 0.3 });
+        codeSection && codeObs.observe(codeSection);
+
+        // ========== MAGNETIC TILT EFFECT FOR FLOATING CARDS ==========
+        document.querySelectorAll('.code-float-card').forEach(card => {
+            let isHovering = false;
+            let rafId = null;
+            
+            // Store original position for reset
+            const originalTransform = window.getComputedStyle(card).transform;
+            
+            card.addEventListener('mouseenter', () => {
+                isHovering = true;
+                card.style.animation = 'none';
+                card.style.transition = 'transform 0.1s ease-out, box-shadow 0.3s ease';
+            });
+            
+            card.addEventListener('mousemove', (e) => {
+                if (!isHovering) return;
+                
+                const rect = card.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const mouseX = e.clientX - centerX;
+                const mouseY = e.clientY - centerY;
+                
+                // Calculate rotation based on mouse position
+                const rotateX = (mouseY / (rect.height / 2)) * -15; // Max 15deg
+                const rotateY = (mouseX / (rect.width / 2)) * 15;   // Max 15deg
+                const translateZ = 20;
+                
+                // Apply 3D transform
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(${translateZ}px) scale(1.05)`;
+                card.style.boxShadow = `
+                    ${mouseX * 0.1}px ${mouseY * 0.1 + 30}px 60px rgba(0,0,0,0.5),
+                    0 0 30px rgba(34, 211, 238, 0.3)
+                `;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                isHovering = false;
+                card.style.transition = 'transform 0.5s ease-out, box-shadow 0.5s ease';
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)';
+                card.style.boxShadow = '0 30px 60px rgba(0,0,0,0.4)';
+                
+                // Resume animation after delay
+                setTimeout(() => {
+                    if (!isHovering) {
+                        card.style.animation = '';
+                    }
+                }, 500);
+            });
+        });
+
+        // ========== MAGNETIC EFFECT FOR CODE WINDOW ==========
+        const codeWindow = document.querySelector('.code-window-interactive');
+        if (codeWindow) {
+            codeWindow.addEventListener('mousemove', (e) => {
+                const rect = codeWindow.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const mouseX = e.clientX - centerX;
+                const mouseY = e.clientY - centerY;
+                
+                const rotateX = (mouseY / (rect.height / 2)) * -5;
+                const rotateY = (mouseX / (rect.width / 2)) * 5;
+                
+                codeWindow.style.transform = `perspective(1500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            codeWindow.addEventListener('mouseleave', () => {
+                codeWindow.style.transition = 'transform 0.5s ease-out';
+                codeWindow.style.transform = 'perspective(1500px) rotateX(0deg) rotateY(0deg)';
+            });
+            
+            codeWindow.addEventListener('mouseenter', () => {
+                codeWindow.style.transition = 'transform 0.1s ease-out';
+            });
+        }
+    </script>
+</body>
+</html>

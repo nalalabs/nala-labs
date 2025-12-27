@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Nalabs Client Portal</title>
+    <meta name="description" content="Nalabs Client Dashboard - Kelola API keys, lihat analytics, dan akses benefit eksklusif.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" class="sidebar-logo">
+                <img src="../images/logo.png" alt="Nalabs">
+                <span>Nalabs</span>
+            </a>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">Menu Utama</span>
+                <a href="#" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🔑</span>
+                    <span class="nav-text">API Keys</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📁</span>
+                    <span class="nav-text">Projects</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">AI Tools</span>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-text">AI Agents</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Chatbot Builder</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Knowledge Base</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <span class="nav-section-title">Account</span>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💳</span>
+                    <span class="nav-text">Billing</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">🎁</span>
+                    <span class="nav-text">Benefits</span>
+                    <span class="nav-badge">New</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="usage-card">
+                <div class="usage-header">
+                    <span>API Usage</span>
+                    <span class="usage-plan">Pro Plan</span>
+                </div>
+                <div class="usage-bar">
+                    <div class="usage-progress" style="width: 65%;"></div>
+                </div>
+                <div class="usage-info">
+                    <span>6,500 / 10,000 requests</span>
+                    <span>65%</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Top Bar -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="Search...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button class="header-btn notification-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+                
+                <div class="user-menu">
+                    <img src="../images/avatar-placeholder.png" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">John Doe</span>
+                        <span class="user-email">john@company.com</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <h1>Selamat Datang, John! 👋</h1>
+                    <p>Berikut ringkasan aktivitas dan status akun Anda.</p>
+                </div>
+                <div class="welcome-actions">
+                    <a href="#" class="btn btn-primary">
+                        <span>+ Buat Agent Baru</span>
+                    </a>
+                    <a href="#" class="btn btn-secondary">
+                        <span>📖 Dokumentasi</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10B981;">📊</div>
+                    <div class="stat-content">
+                        <span class="stat-value">6,543</span>
+                        <span class="stat-label">Total API Calls</span>
+                    </div>
+                    <div class="stat-trend up">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                        <span>+12.5%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(224, 123, 83, 0.15); color: #E07B53;">🤖</div>
+                    <div class="stat-content">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label">Active Agents</span>
+                    </div>
+                    <div class="stat-trend up">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                        <span>+1 this week</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: #3B82F6;">💬</div>
+                    <div class="stat-content">
+                        <span class="stat-value">1,234</span>
+                        <span class="stat-label">Messages Processed</span>
+                    </div>
+                    <div class="stat-trend up">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                        <span>+23.1%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(139, 92, 246, 0.15); color: #8B5CF6;">⏱️</div>
+                    <div class="stat-content">
+                        <span class="stat-value">128ms</span>
+                        <span class="stat-label">Avg Response Time</span>
+                    </div>
+                    <div class="stat-trend down">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                            <polyline points="17 18 23 18 23 12"/>
+                        </svg>
+                        <span>-8.3% (better)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+                <!-- API Keys Section -->
+                <div class="dashboard-card api-keys-card">
+                    <div class="card-header">
+                        <h3>🔑 API Keys</h3>
+                        <button class="btn btn-sm btn-primary">+ Generate Key</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-key-item">
+                            <div class="api-key-info">
+                                <span class="api-key-name">Production Key</span>
+                                <code class="api-key-value">sk-prod-xxxx...xxxx<span class="key-hidden">1234</span></code>
+                            </div>
+                            <div class="api-key-actions">
+                                <button class="icon-btn" title="Copy">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                </button>
+                                <button class="icon-btn" title="Regenerate">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"/>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="api-key-item">
+                            <div class="api-key-info">
+                                <span class="api-key-name">Development Key</span>
+                                <code class="api-key-value">sk-dev-xxxx...xxxx<span class="key-hidden">5678</span></code>
+                            </div>
+                            <div class="api-key-actions">
+                                <button class="icon-btn" title="Copy">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                </button>
+                                <button class="icon-btn" title="Regenerate">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"/>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="api-key-item">
+                            <div class="api-key-info">
+                                <span class="api-key-name">Testing Key</span>
+                                <code class="api-key-value">sk-test-xxxx...xxxx<span class="key-hidden">9012</span></code>
+                            </div>
+                            <div class="api-key-actions">
+                                <button class="icon-btn" title="Copy">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                    </svg>
+                                </button>
+                                <button class="icon-btn" title="Regenerate">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"/>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="dashboard-card activity-card">
+                    <div class="card-header">
+                        <h3>📋 Recent Activity</h3>
+                        <a href="#" class="view-all">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">✓</div>
+                                <div class="activity-content">
+                                    <span class="activity-title">API call successful</span>
+                                    <span class="activity-time">2 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">🤖</div>
+                                <div class="activity-content">
+                                    <span class="activity-title">New agent created: CustomerBot</span>
+                                    <span class="activity-time">1 hour ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon warning">⚠️</div>
+                                <div class="activity-content">
+                                    <span class="activity-title">API rate limit warning (80%)</span>
+                                    <span class="activity-time">3 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">💳</div>
+                                <div class="activity-content">
+                                    <span class="activity-title">Payment successful - Pro Plan</span>
+                                    <span class="activity-time">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">🔑</div>
+                                <div class="activity-content">
+                                    <span class="activity-title">New API key generated</span>
+                                    <span class="activity-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Benefits Section -->
+                <div class="dashboard-card benefits-card">
+                    <div class="card-header">
+                        <h3>🎁 Your Benefits</h3>
+                        <span class="plan-badge">Pro Member</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="benefits-grid">
+                            <div class="benefit-item available">
+                                <div class="benefit-icon">🎫</div>
+                                <div class="benefit-content">
+                                    <span class="benefit-title">Diskon 10%</span>
+                                    <span class="benefit-desc">Project Development</span>
+                                </div>
+                                <span class="benefit-status">Active</span>
+                            </div>
+                            
+                            <div class="benefit-item available">
+                                <div class="benefit-icon">💰</div>
+                                <div class="benefit-content">
+                                    <span class="benefit-title">Free Credits</span>
+                                    <span class="benefit-desc">Rp 350.000 tersisa</span>
+                                </div>
+                                <span class="benefit-status">Active</span>
+                            </div>
+                            
+                            <div class="benefit-item available">
+                                <div class="benefit-icon">📞</div>
+                                <div class="benefit-content">
+                                    <span class="benefit-title">Priority Support</span>
+                                    <span class="benefit-desc">WhatsApp direct</span>
+                                </div>
+                                <span class="benefit-status">Active</span>
+                            </div>
+                            
+                            <div class="benefit-item available">
+                                <div class="benefit-icon">📚</div>
+                                <div class="benefit-content">
+                                    <span class="benefit-title">Premium Docs</span>
+                                    <span class="benefit-desc">Full access</span>
+                                </div>
+                                <span class="benefit-status">Active</span>
+                            </div>
+                            
+                            <div class="benefit-item upcoming">
+                                <div class="benefit-icon">🎓</div>
+                                <div class="benefit-content">
+                                    <span class="benefit-title">Workshop Access</span>
+                                    <span class="benefit-desc">AI Implementation</span>
+                                </div>
+                                <span class="benefit-status">Jan 15</span>
+                            </div>
+                            
+                            <div class="benefit-item upcoming">
+                                <div class="benefit-icon">🏆</div>
+                                <div class="benefit-content">
+                                    <span class="benefit-title">Beta Features</span>
+                                    <span class="benefit-desc">Early access</span>
+                                </div>
+                                <span class="benefit-status">Coming</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="dashboard-card quick-actions-card">
+                    <div class="card-header">
+                        <h3>⚡ Quick Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions-grid">
+                            <a href="#" class="quick-action">
+                                <div class="quick-action-icon">🤖</div>
+                                <span>Create Agent</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <div class="quick-action-icon">📖</div>
+                                <span>API Docs</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <div class="quick-action-icon">💬</div>
+                                <span>Support Chat</span>
+                            </a>
+                            <a href="#" class="quick-action">
+                                <div class="quick-action-icon">📊</div>
+                                <span>View Reports</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+        
+        // Sidebar toggle
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.querySelector('.dashboard-main').classList.toggle('expanded');
+        });
+        
+        // Copy API key
+        document.querySelectorAll('.icon-btn[title="Copy"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const keyValue = this.closest('.api-key-item').querySelector('.api-key-value').textContent;
+                navigator.clipboard.writeText('sk-prod-xxxxxxxxxxxxxxxxxxxxxxxxx1234');
+                
+                // Show feedback
+                const originalHTML = this.innerHTML;
+                this.innerHTML = '✓';
+                this.style.color = '#10B981';
+                setTimeout(() => {
+                    this.innerHTML = originalHTML;
+                    this.style.color = '';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
